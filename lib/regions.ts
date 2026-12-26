@@ -24,6 +24,11 @@ export type RegionsView =
 
 export { UNKNOWN_REGION }
 
+// Declared codes that are not ISO region codes Intl can name, mapped to the
+// code whose name they should show. EL is the EU code for Greece (GR); the
+// declared code itself still shows in the table's code column.
+export const REGION_ALIASES: Record<string, string> = { EL: "GR" }
+
 function cacheHit(served: bigint, pulled: bigint) {
   if (served === BigInt(0)) return null
   const missed = Number((pulled * BigInt(10_000)) / served) / 10_000

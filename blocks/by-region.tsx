@@ -15,6 +15,7 @@ import { SectionHeading } from "@/globals/SectionHeading/section-heading"
 import {
   regionsView,
   UNKNOWN_REGION,
+  REGION_ALIASES,
   type RegionRow,
   type RegionsView,
 } from "@/lib/regions"
@@ -27,12 +28,17 @@ const headClassName = "type-micro text-muted-foreground"
 
 const cellClassName = "py-3 text-right font-mono tabular-nums"
 
-const countryNames = new Intl.DisplayNames(["en"], { type: "region" })
+// fallback "none" so an unknown code yields no name instead of echoing the
+// code itself ("XX" -> "xx").
+const countryNames = new Intl.DisplayNames(["en"], {
+  type: "region",
+  fallback: "none",
+})
 
 function countryName(code: string) {
   if (code === UNKNOWN_REGION) return "no valid region declared"
   try {
-    return countryNames.of(code)?.toLowerCase() ?? ""
+    return countryNames.of(REGION_ALIASES[code] ?? code)?.toLowerCase() ?? ""
   } catch {
     return ""
   }
